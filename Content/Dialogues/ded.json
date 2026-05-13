@@ -1,0 +1,157 @@
+{
+  "DialogueId": "ded",
+  "RootNodeId": "greeting",
+  "RepeatRootNodeId": "hub",
+  "FirstVisitFlag": "ded_intro_done",
+  "bSetFlagsGlobal": true,
+  "Nodes": [
+    {
+      "NodeId": "greeting",
+      "NPCText": "Эй, парень! Сюда, к автобусу! Не бойся, я не кусаюсь. Дед я, местный. Раньше тут дорога была, теперь одни пауки да плесень. Ты, видать, за добычей? Или просто заплутал?",
+      "Options": [
+        {
+          "OptionText": "Расскажи о пауках.",
+          "NextNodeId": "about_spiders",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_spiders"],
+          "SetFlagsOnSelect": ["asked_spiders"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Что это за место?",
+          "NextNodeId": "about_location",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_location"],
+          "SetFlagsOnSelect": ["asked_location"],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "about_spiders",
+      "NPCText": "Здоровенные твари, с телёнка размером. За этим холмом у них гнездо. Кусаются сильно, но с них дроп ценный — коконы с эссенцией порчи. Кому надо — дорого берут.",
+      "Options": [
+        {
+          "OptionText": "И тебе эти коконы нужны?",
+          "NextNodeId": "offer_quest",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "about_location",
+      "NPCText": "Этот автобус раньше возил шахтёров до рудника. Теперь тут овраг, заражённый спорами. Пауки всё заполонили. Дальше пещера есть, но туда без ключей не суйся, а ключи у меня.",
+      "Options": [
+        {
+          "OptionText": "Что за ключи?",
+          "NextNodeId": "offer_quest",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "offer_quest",
+      "NPCText": "Да, принеси мне их, а я тебе отдам ключи. По рукам?",
+      "Options": [
+        {
+          "OptionText": "Согласен.",
+          "NextNodeId": "accept_quest",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["ded_accepted_drop"],
+          "SetFlagsOnSelect": ["ded_accepted_drop"],
+          "QuestStart": "DedSpiderDrop",
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Подумаю.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["ded_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "accept_quest",
+      "NPCText": "Вот и ладно. Как соберёшь — тащи сюда, обменяем.",
+      "Options": [
+        {
+          "OptionText": "До встречи.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["ded_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "hub",
+      "NPCText": "О, вернулся! Коконы принес?",
+      "Options": [
+        {
+          "OptionText": "Да.",
+          "NextNodeId": "turn_in",
+          "RequiredFlags": ["quest_ready_DedSpiderDrop"],
+          "ForbiddenFlags": ["drop_quest_done"],
+          "SetFlagsOnSelect": ["drop_quest_done"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Расскажи о пауках.",
+          "NextNodeId": "about_spiders",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_spiders"],
+          "SetFlagsOnSelect": ["asked_spiders"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Что это за место?",
+          "NextNodeId": "about_location",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_location"],
+          "SetFlagsOnSelect": ["asked_location"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я передумал насчёт работы.",
+          "NextNodeId": "offer_quest",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["ded_accepted_drop"],
+          "SetFlagsOnSelect": ["ded_accepted_drop"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Ухожу.",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "turn_in",
+      "NPCText": "Молодец! Держи ключи. В пещере найдёшь, куда их применить. Удачи, парень!",
+      "Options": [
+        {
+          "OptionText": "Спасибо.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "QuestComplete": "DedSpiderDrop",
+          "bCanBeTerminal": true
+        }
+      ]
+    }
+  ]
+}

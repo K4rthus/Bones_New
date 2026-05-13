@@ -1,0 +1,203 @@
+{
+  "DialogueId": "machinist",
+  "RootNodeId": "greeting",
+  "RepeatRootNodeId": "hub",
+  "FirstVisitFlag": "machinist_intro_done",
+  "bSetFlagsGlobal": true,
+  "Nodes": [
+    {
+      "NodeId": "greeting",
+      "NPCText": "Ещё один бродяга… Я машинист этого несчастного состава. Вижу, ты цел, а это уже удача. Мы угодили в яму, что разверзлась прямо под путями. Нам нужно расчистить путь от пауков.",
+      "Options": [
+        {
+          "OptionText": "Сколько пауков нужно убить?",
+          "NextNodeId": "offer_quest",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["machinist_accepted_kill"],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Расскажи, как всё произошло.",
+          "NextNodeId": "what_happened",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["asked_what"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Помощник жив, я его видел.",
+          "NextNodeId": "about_assistant",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Что за груз вы везли?",
+          "NextNodeId": "about_cargo",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["asked_cargo"],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "what_happened",
+      "NPCText": "Мы шли по расписанию, маршрут был обкатан. Но за станцией «Сосновка» я заметил свечение впереди. Похожее на зарницу. Через минуту земля под нами хрустнула, и передняя платформа ухнула в расселину. Я ударился головой. Очнулся, а вокруг — твари.",
+      "Options": [
+        {
+          "OptionText": "Помощник жив, я его видел.",
+          "NextNodeId": "about_assistant",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["about_assistant"],
+          "SetFlagsOnSelect": ["about_assistant"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Чем помочь?",
+          "NextNodeId": "offer_quest",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["machinist_accepted_kill"],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "about_assistant",
+      "NPCText": "Жив! Спасибо, что сказал. Он парень молодой, испугался наверное. Я потом сам к нему подойду. А пока — помоги с напастью. Вокруг поезда расплодились пауки. Если не зачистить, они доберутся до нас.",
+      "Options": [
+        {
+          "OptionText": "Я помогу.",
+          "NextNodeId": "offer_quest",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["machinist_accepted_kill"],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Все будет хорошо.",
+          "NextNodeId": "offer_quest",
+          "RequiredFlags": ["machinist_accepted_kill"],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "about_cargo",
+      "NPCText": "Мы везли шахтёрское снаряжение, взрывчатку, и герметичный ящик с оружием для охраны рудника. Ключ от состава с краном был у меня, но при аварии меня вырубило — хорошо, что не потерял. А вот помощник посеял свой ключ от оружейного ящика.",
+      "Options": [
+        {
+          "OptionText": "Я помогу с пауками.",
+          "NextNodeId": "offer_quest",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["machinist_accepted_kill"],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Потом.",
+          "NextNodeId": "offer_quest",
+          "RequiredFlags": ["machinist_accepted_kill"],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "offer_quest",
+      "NPCText": "Убей штук пять тварей возле состава. Тогда я отдам тебе ключ от состава — там у нас склад инструментов и кое-какие запасы. Справишься?",
+      "Options": [
+        {
+          "OptionText": "Да.",
+          "NextNodeId": "accept_quest",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["machinist_accepted_kill"],
+          "QuestStart": "MachinistKillSpiders",
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Подумаю.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["machinist_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "accept_quest",
+      "NPCText": "Вот и ладно. Поторопись, пока они снова не полезли.",
+      "Options": [
+        {
+          "OptionText": "Хорошо.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["machinist_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "hub",
+      "NPCText": "Что скажешь?",
+      "Options": [
+        {
+          "OptionText": "Я убил десять пауков.",
+          "NextNodeId": "turn_in",
+          "RequiredFlags": ["quest_ready_MachinistKillSpiders"],
+          "ForbiddenFlags": ["machinist_quest_done"],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Напомни, что с поездом?",
+          "NextNodeId": "what_happened",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_what"],
+          "SetFlagsOnSelect": ["asked_what"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Что за груз?",
+          "NextNodeId": "about_cargo",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_cargo"],
+          "SetFlagsOnSelect": ["asked_cargo"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я ещё не готов.",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "turn_in",
+      "NPCText": "Отлично. Держи ключ. Там внутри ящик с механизмами и, может, что по мелочи для выживания. Спасибо, что помог старику. Если увидишь помощника, скажи, что я в порядке.",
+      "Options": [
+        {
+          "OptionText": "Спасибо.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["machinist_quest_done"],
+          "QuestComplete": "MachinistKillSpiders",
+          "bCanBeTerminal": true
+        }
+      ]
+    }
+  ]
+}

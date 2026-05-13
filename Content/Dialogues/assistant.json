@@ -1,0 +1,156 @@
+{
+  "DialogueId": "assistant",
+  "RootNodeId": "greeting",
+  "RepeatRootNodeId": "hub",
+  "FirstVisitFlag": "assistant_intro_done",
+  "bSetFlagsGlobal": true,
+  "Nodes": [
+    {
+      "NodeId": "greeting",
+      "NPCText": "Ты… ты настоящий? Не чудище? Слава богу… Я ничего не понимаю. Мы ехали, всё гудело, а потом земля разверзлась и поезд полетел под откос. Я не знаю, где машинист, где все… Я просто помощник. Что происходит?",
+      "Options": [
+        {
+          "OptionText": "Расскажи, что случилось с поездом.",
+          "NextNodeId": "what_happened",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["asked_what"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Ты ранен? Держись.",
+          "NextNodeId": "calm_down",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я позже вернусь.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["assistant_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "what_happened",
+      "NPCText": "Мы везли грузы для шахтёров — инструменты, взрывчатку, немного оружия для охраны. Машинист говорил, путь безопасен, но внезапно рельсы словно ожили. Потом — вспышка, и земля треснула прямо под локомотивом. Я вылетел из кабины, а когда очнулся — вокруг пауки.",
+      "Options": [
+        {
+          "OptionText": "Где сейчас оружие и взрывчатка?",
+          "NextNodeId": "about_cargo",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Ты не ранен?",
+          "NextNodeId": "calm_down",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "about_cargo",
+      "NPCText": "Ящики с оружием в закрытых составах, которые здесь валяются. Машинист, кажется, забрал ключ от состава. А ещё мы нашли хижину в лесу, но я не помню точно где… в голове мутится.",
+      "Options": [
+        {
+          "OptionText": "Отдохни, я разберусь.",
+          "NextNodeId": "calm_down",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["assistant_hint_done"],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "calm_down",
+      "NPCText": "Спасибо. Мне надо прийти в себя. Иди к локомотиву — машинист ещё что-то соображает. Он должен знать больше.",
+      "Options": [
+        {
+          "OptionText": "Хорошо.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["assistant_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "hub",
+      "NPCText": "А, это ты… Что-то вспомнил?",
+      "Options": [
+        {
+          "OptionText": "Ты говорил про потерянный ключ от оружейного ящика. Расскажи подробнее.",
+          "NextNodeId": "lost_key",
+          "RequiredFlags": ["machinist_quest_done"],
+          "ForbiddenFlags": ["key_story_told"],
+          "SetFlagsOnSelect": ["key_story_told"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Что случилось с поездом?",
+          "NextNodeId": "what_happened",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_what"],
+          "SetFlagsOnSelect": ["asked_what"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Ты упоминал хижину в лесу?",
+          "NextNodeId": "about_hut",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_hut"],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Держись, я ухожу.",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "lost_key",
+      "NPCText": "Точно! Я где-то потерял ключ от оружейного ящика — машинист говорил, там может быть что-то стоящее. Ищи, вдруг найдёшь. Я сам не дойду — ноги не держат.",
+      "Options": [
+        {
+          "OptionText": "Спасибо.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["key_story_told"],
+          "QuestComplete": null,
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "about_hut",
+      "NPCText": "Да, хижина… старая, заколоченная. Мы наткнулись на неё, когда шли вдоль путей. Внутри что-то светилось, но мы не рискнули зайти. Может, там есть припасы. Поищи возле больших елей, где обрыв.",
+      "Options": [
+        {
+          "OptionText": "Запомню.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["asked_hut"],
+          "bCanBeTerminal": false
+        }
+      ]
+    }
+  ]
+}

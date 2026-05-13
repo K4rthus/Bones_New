@@ -1,0 +1,16 @@
+{
+  "QuestID": "ForesterTalkToLab",
+  "Title": "Разговор с лаборантом",
+  "bGlobal": false,
+  "ExpReward": 50,
+  "TurnInText": "Поговорите с лаборантом",
+  "TurnInDialogueID": "lab",
+  "KeyReward": ["Key_AccessCard_Medium"],
+  "Objectives": [
+    {
+      "Type": "TalkTo",
+      "TargetID": "Lab",
+      "RequiredCount": 1
+    }
+  ]
+}

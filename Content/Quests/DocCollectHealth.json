@@ -1,0 +1,16 @@
+{
+  "QuestID": "DocCollectHealth",
+  "Title": "Аптечка для врача",
+  "bGlobal": false,
+  "ExpReward": 60,
+  "TurnInText": "Принеси аптечку врачу",
+  "TurnInDialogueID": "doc",
+  "KeyReward": ["Key_Hospital_Pharmacy"],
+  "Objectives": [
+    {
+      "Type": "Collect",
+      "TargetID": "Medkit",
+      "RequiredCount": 1
+    }
+  ]
+}

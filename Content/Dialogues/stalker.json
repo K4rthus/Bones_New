@@ -1,0 +1,219 @@
+{
+  "DialogueId": "stalker",
+  "RootNodeId": "greeting",
+  "RepeatRootNodeId": "hub",
+  "FirstVisitFlag": "stalker_intro_done",
+  "bSetFlagsGlobal": true,
+  "Nodes": [
+    {
+      "NodeId": "greeting",
+      "NPCText": "Тсс… не шуми. Я не враг. Я последний из отряда, что сунулся сюда на разведку. Мы думали найти путь к Башне через этот лес, но твари перебили всех. Я теперь тут, как крыса в норе. Если ты тоже ищешь выход — у меня есть предложение.",
+      "Options": [
+        {
+          "OptionText": "Что случилось с твоим отрядом?",
+          "NextNodeId": "about_group",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_group"],
+          "SetFlagsOnSelect": ["asked_group"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Ты знаешь дорогу к Башне?",
+          "NextNodeId": "about_path",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_path"],
+          "SetFlagsOnSelect": ["asked_path"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Говори, чем помочь.",
+          "NextNodeId": "offer_quest",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["stalker_accepted_kill", "path_of_power"],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я готов убивать пауков, если это нужно.",
+          "NextNodeId": "offer_quest",
+          "RequiredFlags": ["path_of_power"],
+          "ForbiddenFlags": ["stalker_accepted_kill"],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Расскажи о пауках поблизости.",
+          "NextNodeId": "about_spiders",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_spiders"],
+          "SetFlagsOnSelect": ["asked_spiders"],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "about_group",
+      "NPCText": "Нас было шестеро. Бывалые ребята, не раз выбирались из передряг. Но эти пауки… они охотятся стаями, чуют кровь за километр. Мы разделились, чтобы найти лазейку в госпиталь, думали отсидеться. Но они напали ночью — одного за другим утаскивали в темноту. У меня только винтовка и ненависть остались.",
+      "Options": [
+        {
+          "OptionText": "Мне жаль. Я отомщу за них.",
+          "NextNodeId": "offer_quest",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["stalker_accepted_kill"],
+          "SetFlagsOnSelect": ["asked_group"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Ты знаешь, где их логово?",
+          "NextNodeId": "about_spiders",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_spiders"],
+          "SetFlagsOnSelect": ["asked_group"],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "about_spiders",
+      "NPCText": "Они гнездятся где-то в лесу. Там целый выводок — штук восемь минимум. Но если проредить их, можно прорваться к старому туннелю, что ведёт к железной дороге. Я пробовал — не хватило патронов.",
+      "Options": [
+        {
+          "OptionText": "Я займусь ими. Сколько надо убить?",
+          "NextNodeId": "offer_quest",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["stalker_accepted_kill"],
+          "SetFlagsOnSelect": ["asked_spiders"],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "about_path",
+      "NPCText": "К Башне ведёт железная дорога. Но чтобы туда попасть, надо миновать паучьи гнёзда. Их тут как грязи. Поможешь разобраться — я отдам ключ от кабинета главврача, который мы нашли в госпитале до того, как всё пошло наперекосяк.",
+      "Options": [
+        {
+          "OptionText": "Договорились.",
+          "NextNodeId": "offer_quest",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["stalker_accepted_kill"],
+          "SetFlagsOnSelect": ["asked_path"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Сначала расскажи о пауках.",
+          "NextNodeId": "about_spiders",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["asked_path"],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "offer_quest",
+      "NPCText": "Убей шесть штук и возвращайся. Чем меньше их останется, тем выше шанс, что я смогу уйти отсюда… или ты, если захочешь. Ключ от кабинета главврача — твой.",
+      "Options": [
+        {
+          "OptionText": "Принято.",
+          "NextNodeId": "accept_quest",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["stalker_accepted_kill"],
+          "QuestStart": "StalkerKillSpiders",
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Подумаю.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["stalker_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "accept_quest",
+      "NPCText": "Удачи, сталкер. Я пока посторожу здесь.",
+      "Options": [
+        {
+          "OptionText": "До встречи.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["stalker_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "hub",
+      "NPCText": "Вернулся? Как успехи?",
+      "Options": [
+        {
+          "OptionText": "Я убил шестерых пауков. Гони ключ.",
+          "NextNodeId": "turn_in",
+          "RequiredFlags": ["quest_ready_StalkerKillSpiders"],
+          "ForbiddenFlags": ["stalker_quest_done"],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Напомни, что с твоим отрядом?",
+          "NextNodeId": "about_group",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_group"],
+          "SetFlagsOnSelect": ["asked_group"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Расскажи про пауков.",
+          "NextNodeId": "about_spiders",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_spiders"],
+          "SetFlagsOnSelect": ["asked_spiders"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Ты знаешь, куда идти дальше?",
+          "NextNodeId": "about_path",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_path"],
+          "SetFlagsOnSelect": ["asked_path"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Давай я тебе помогу.",
+          "NextNodeId": "offer_quest",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["stalker_accepted_kill"],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Ухожу.",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "turn_in",
+      "NPCText": "Хорошая работа. Я слышал их визг даже отсюда. Держи ключ от кабинета — там карты, записи, возможно, что-то для твоего снаряжения.",
+      "Options": [
+        {
+          "OptionText": "Удачи.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["stalker_quest_done"],
+          "QuestComplete": "StalkerKillSpiders",
+          "bCanBeTerminal": true
+        }
+      ]
+    }
+  ]
+}

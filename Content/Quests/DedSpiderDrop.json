@@ -1,0 +1,20 @@
+{
+  "QuestID": "DedSpiderDrop",
+  "Title": "Трофеи с пауков",
+  "bGlobal": false,
+  "ExpReward": 150,
+  "TurnInText": "Вернись к деду с трофеями",
+  "TurnInDialogueID": "ded",
+  "KeyReward": [
+    "Key_Spore_Container",
+    "Key_Spore_Alcove",
+    "Key_Spore_HiddenCache"
+  ],
+  "Objectives": [
+    {
+      "Type": "Collect",
+      "TargetID": "SpiderDrop",
+      "RequiredCount": 9
+    }
+  ]
+}

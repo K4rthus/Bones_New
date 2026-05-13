@@ -1,0 +1,16 @@
+{
+  "QuestID": "StalkerKillSpiders",
+  "Title": "Охота на пауков",
+  "bGlobal": false,
+  "ExpReward": 120,
+  "TurnInText": "Вернись к сталкеру",
+  "TurnInDialogueID": "stalker",
+  "KeyReward": ["Key_Hospital_ChiefOffice"],
+  "Objectives": [
+    {
+      "Type": "Kill",
+      "TargetID": "Spider",
+      "RequiredCount": 6
+    }
+  ]
+}

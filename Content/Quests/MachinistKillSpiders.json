@@ -1,0 +1,16 @@
+{
+  "QuestID": "MachinistKillSpiders",
+  "Title": "Зачистка от пауков",
+  "bGlobal": false,
+  "ExpReward": 150,
+  "TurnInText": "Вернись к машинисту",
+  "TurnInDialogueID": "machinist",
+  "KeyReward": ["Key_Rusty_Cabin"],
+  "Objectives": [
+    {
+      "Type": "Kill",
+      "TargetID": "SpiderGuard",
+      "RequiredCount": 5
+    }
+  ]
+}

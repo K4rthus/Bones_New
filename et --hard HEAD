@@ -1,0 +1,21 @@
+[1mdiff --git a/Content/Blueprints/Character/ABP_PlayerAnim.uasset b/Content/Blueprints/Character/ABP_PlayerAnim.uasset[m
+[1mindex cb075aa..db2ab02 100644[m
+Binary files a/Content/Blueprints/Character/ABP_PlayerAnim.uasset and b/Content/Blueprints/Character/ABP_PlayerAnim.uasset differ
+[1mdiff --git a/Content/Blueprints/Weapon/Revolver/BP_Revolver.uasset b/Content/Blueprints/Weapon/Revolver/BP_Revolver.uasset[m
+[1mindex 3ece711..aa1e97a 100644[m
+Binary files a/Content/Blueprints/Weapon/Revolver/BP_Revolver.uasset and b/Content/Blueprints/Weapon/Revolver/BP_Revolver.uasset differ
+[1mdiff --git a/Content/FP_AKS74U_Animation/Demo/FirstPersonArms/Character/Mesh/SKEL_UE5_Mannequin_Arms.uasset b/Content/FP_AKS74U_Animation/Demo/FirstPersonArms/Character/Mesh/SKEL_UE5_Mannequin_Arms.uasset[m
+[1mindex 27647c6..5f00b1f 100644[m
+Binary files a/Content/FP_AKS74U_Animation/Demo/FirstPersonArms/Character/Mesh/SKEL_UE5_Mannequin_Arms.uasset and b/Content/FP_AKS74U_Animation/Demo/FirstPersonArms/Character/Mesh/SKEL_UE5_Mannequin_Arms.uasset differ
+[1mdiff --git a/Content/Fab/Single_Action_Army_45_Revolver/SKM_colt_saa_glb.uasset b/Content/Fab/Single_Action_Army_45_Revolver/SKM_colt_saa_glb.uasset[m
+[1mindex 0fb1f05..1ab0383 100644[m
+Binary files a/Content/Fab/Single_Action_Army_45_Revolver/SKM_colt_saa_glb.uasset and b/Content/Fab/Single_Action_Army_45_Revolver/SKM_colt_saa_glb.uasset differ
+[1mdiff --git a/Content/Fab/Single_Action_Army_45_Revolver/SK_colt_saa_glb.uasset b/Content/Fab/Single_Action_Army_45_Revolver/SK_colt_saa_glb.uasset[m
+[1mindex da82448..321221b 100644[m
+Binary files a/Content/Fab/Single_Action_Army_45_Revolver/SK_colt_saa_glb.uasset and b/Content/Fab/Single_Action_Army_45_Revolver/SK_colt_saa_glb.uasset differ
+[1mdiff --git a/Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/E/5K/LTYMERRI6DOCU12VQI4HU7.uasset b/Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/E/5K/LTYMERRI6DOCU12VQI4HU7.uasset[m
+[1mindex f267817..17d902c 100644[m
+Binary files a/Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/E/5K/LTYMERRI6DOCU12VQI4HU7.uasset and b/Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/E/5K/LTYMERRI6DOCU12VQI4HU7.uasset differ
+[1mdiff --git a/Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/F/4T/IT8ZTLVFK4M25S39URNIE2.uasset b/Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/F/4T/IT8ZTLVFK4M25S39URNIE2.uasset[m
+[1mindex 3177c52..3f52371 100644[m
+Binary files a/Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/F/4T/IT8ZTLVFK4M25S39URNIE2.uasset and b/Content/__ExternalActors__/FirstPerson/Maps/FirstPersonMap/F/4T/IT8ZTLVFK4M25S39URNIE2.uasset differ

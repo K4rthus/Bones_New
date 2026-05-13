@@ -1,0 +1,16 @@
+{
+  "QuestID": "ForesterCollectGrass",
+  "Title": "Сбор целебных трав",
+  "bGlobal": false,
+  "ExpReward": 80,
+  "TurnInText": "Вернись к леснику с травами",
+  "TurnInDialogueID": "forester",
+  "KeyReward": ["Key_Generic_Safe"],
+  "Objectives": [
+    {
+      "Type": "Collect",
+      "TargetID": "HealthHerb",
+      "RequiredCount": 3
+    }
+  ]
+}

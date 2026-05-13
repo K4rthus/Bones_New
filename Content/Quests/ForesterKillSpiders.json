@@ -1,0 +1,15 @@
+{
+  "QuestID": "ForesterKillSpiders",
+  "Title": "Истребление пауков",
+  "bGlobal": false,
+  "ExpReward": 100,
+  "TurnInText": "Вернись к леснику за наградой",
+  "TurnInDialogueID": "forester",
+  "Objectives": [
+    {
+      "Type": "Kill",
+      "TargetID": "Spider",
+      "RequiredCount": 5
+    }
+  ]
+}

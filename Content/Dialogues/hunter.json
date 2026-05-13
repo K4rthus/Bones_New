@@ -1,0 +1,21 @@
+{
+  "DialogueId": "hunter",
+  "RootNodeId": "greeting",
+  "bSetFlagsGlobal": false,
+  "Nodes": [
+    {
+      "NodeId": "greeting",
+      "NPCText": "Привет, я охотник. Ты по делу?",
+      "Options": [
+        {
+          "OptionText": "Просто зашёл",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    }
+  ]
+}

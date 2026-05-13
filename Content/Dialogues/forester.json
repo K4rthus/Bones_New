@@ -1,0 +1,339 @@
+{
+  "DialogueId": "forester",
+  "RootNodeId": "greeting",
+  "RepeatRootNodeId": "hub",
+  "FirstVisitFlag": "forester_intro_done",
+  "bSetFlagsGlobal": true,
+  "Nodes": [
+    {
+      "NodeId": "greeting",
+      "NPCText": "Живой человек… Не думал, что ещё кого-то встречу в этом гиблом месте. Я лесник, присматривал за угодьями вокруг лаборатории. А теперь… Видишь, что тут творится. Ты-то откуда взялся?",
+      "Options": [
+        {
+          "OptionText": "Что здесь произошло?",
+          "NextNodeId": "what_happened",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["what_happened"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Ты тяжело ранен. Как я могу помочь?",
+          "NextNodeId": "empathy_heal_intro",
+          "RequiredFlags": ["empathy_high"],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Говори прямо, что нужно делать.",
+          "NextNodeId": "direct_mission",
+          "RequiredFlags": ["path_of_power"],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Неважно, кто я. Тебе нужна помощь?",
+          "NextNodeId": "offer_help",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "what_happened",
+      "NPCText": "Лаборатория, что за деревьями, копалась в древних артефактах. Я предупреждал: не тревожьте то, что спало веками. А потом — вспышка, дрожь земли, и лес наводнили твари. Здоровенные пауки, каких и в кошмарах не увидишь. Меня осколком полоснуло, нога гниёт. Теперь еле ковыляю, а они всё прибывают.",
+      "Options": [
+        {
+          "OptionText": "Я помогу тебе. Что нужно?",
+          "NextNodeId": "offer_help",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Что за исследования вела лаборатория?",
+          "NextNodeId": "about_lab",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_lab"],
+          "SetFlagsOnSelect": ["asked_lab"],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "about_lab",
+      "NPCText": "Они изучали какую-то «энергию Порядка», хотели обуздать. Сейчас у лаборатории околачивается один из лаборантов — может, знает, как остановить заразу. Если доберёшься до него, расспроси. А я уж тут покараулю.",
+      "Options": [
+        {
+          "OptionText": "Я запомню.",
+          "NextNodeId": "offer_help",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "empathy_heal_intro",
+      "NPCText": "Ты видишь чужую боль… Спасибо. Если найдёшь в лесу целебные травы — я смогу приготовить снадобье и встать на ноги. Без них мне конец.",
+      "Options": [
+        {
+          "OptionText": "Продолжим.",
+          "NextNodeId": "offer_help",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "direct_mission",
+      "NPCText": "Ценю прямоту. В лесу расплодились пауки — убей несколько, станет легче. И травы нужны, рана гноится. Справишься — проси что хочешь.",
+      "Options": [
+        {
+          "OptionText": "Сделаю.",
+          "NextNodeId": "offer_help",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "offer_help",
+      "NPCText": "Работы хватит. Первым делом — пауки. Прикончи хотя бы пяток, иначе они нас сожрут. Второе — травы. Найдёшь три пучка целебной травы, сэкономь мне жизнь. Можешь делать всё разом.",
+      "Options": [
+        {
+          "OptionText": "Я займусь пауками.",
+          "NextNodeId": "accept_kill",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["forester_accepted_kill"],
+          "SetFlagsOnSelect": ["forester_accepted_kill"],
+          "QuestStart": "ForesterKillSpiders",
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Поищу травы.",
+          "NextNodeId": "accept_herbs",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["forester_accepted_herbs"],
+          "SetFlagsOnSelect": ["forester_accepted_herbs"],
+          "QuestStart": "ForesterCollectGrass",
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Подумаю.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["forester_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "accept_kill",
+      "NPCText": "Возвращайся, как управишься.",
+      "Options": [
+        {
+          "OptionText": "Хорошо.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["forester_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "accept_herbs",
+      "NPCText": "Буду ждать. Каждая травинка на счету.",
+      "Options": [
+        {
+          "OptionText": "Скоро вернусь.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["forester_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "hub",
+      "NPCText": "Вернулся? Что скажешь?",
+      "Options": [
+        {
+          "OptionText": "Я убил пауков.",
+          "NextNodeId": "turn_in_kill",
+          "RequiredFlags": ["quest_ready_ForesterKillSpiders"],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["kill_done"],
+          "QuestComplete": "ForesterKillSpiders",
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я принёс травы.",
+          "NextNodeId": "turn_in_herbs",
+          "RequiredFlags": ["quest_ready_ForesterCollectGrass"],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["herbs_done"],
+          "QuestComplete": "ForesterCollectGrass",
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Нужно поговорить с лаборантом?",
+          "NextNodeId": "accept_talk",
+          "RequiredFlags": ["forester_accepted_kill", "kill_done"],
+          "ForbiddenFlags": ["forester_accepted_talk"],
+          "SetFlagsOnSelect": ["foresteraccepted_talk"],
+          "QuestStart": "ForesterTalkToLab",
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Что здесь произошло?",
+          "NextNodeId": "what_happened",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_what"],
+          "SetFlagsOnSelect": ["asked_what"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Расскажи о лаборатории.",
+          "NextNodeId": "about_lab",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_lab"],
+          "SetFlagsOnSelect": ["asked_lab"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Как твоя нога?",
+          "NextNodeId": "grateful_greeting",
+          "RequiredFlags": ["empathy_high", "herbs_done", "kill_done"],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Пауки всё ещё проблема?",
+          "NextNodeId": "offer_kill_again",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["forester_accepted_kill"],
+          "SetFlagsOnSelect": ["forester_accepted_kill"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Не хватает трав?",
+          "NextNodeId": "offer_herbs_again",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["forester_accepted_herbs"],
+          "SetFlagsOnSelect": ["forester_accepted_herbs"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Ухожу.",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "turn_in_kill",
+      "NPCText": "Лес дышит свободнее. Держи обещанное. Но постой — есть ещё дело. Лаборант у старой лаборатории. Он знает, как остановить нашествие. Поговори с ним.",
+      "Options": [
+        {
+          "OptionText": "Я найду его.",
+          "NextNodeId": "accept_talk",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["forester_accepted_talk"],
+          "QuestStart": "ForesterTalkToLab",
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "accept_talk",
+      "NPCText": "Он должен быть у входа в лабораторию… И будь осторожен — твари могли окружить здание.",
+      "Options": [
+        {
+          "OptionText": "Я справлюсь.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "turn_in_herbs",
+      "NPCText": "Ты добыл травы! Сейчас приготовлю настой. Спасибо, парень. Без тебя я бы сгнил заживо.",
+      "Options": [
+        {
+          "OptionText": "Не за что.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "grateful_greeting",
+      "NPCText": "Ты не только убил пауков, но и спас мою ногу. Редко встретишь такого человека… или кем бы ты ни был. Прими мою искреннюю признательность.",
+      "Options": [
+        {
+          "OptionText": "Рад был помочь.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "offer_kill_again",
+      "NPCText": "Пауки всё ещё здесь. Убей пять штук, обещаю награду.",
+      "Options": [
+        {
+          "OptionText": "Я займусь.",
+          "NextNodeId": "accept_kill",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "QuestStart": "ForesterKillSpiders",
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "offer_herbs_again",
+      "NPCText": "Рана не ждёт. Три пучка трав — и я выживу.",
+      "Options": [
+        {
+          "OptionText": "Найду.",
+          "NextNodeId": "accept_herbs",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["accepted_herbs"],
+          "QuestStart": "ForesterCollectGrass",
+          "bCanBeTerminal": true
+        }
+      ]
+    }
+  ]
+}

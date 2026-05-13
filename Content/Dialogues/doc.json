@@ -1,0 +1,195 @@
+{
+  "DialogueId": "doc",
+  "RootNodeId": "greeting",
+  "RepeatRootNodeId": "hub",
+  "FirstVisitFlag": "doc_intro_done",
+  "bSetFlagsGlobal": true,
+  "Nodes": [
+    {
+      "NodeId": "greeting",
+      "NPCText": "Живой человек… Слава Порядку. Я врач этого полевого госпиталя. Вернее, того, что от него осталось. Мы пытались спасти пострадавших после прорыва, но твари отрезали нас от основных сил. Если у вас есть минута — помогите найти аптечку.",
+      "Options": [
+        {
+          "OptionText": "Что здесь произошло?",
+          "NextNodeId": "what_happened",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_what"],
+          "SetFlagsOnSelect": ["asked_what"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Где найти аптечку?",
+          "NextNodeId": "offer_quest",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["doc_accepted_medkit"],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Расскажи о госпитале.",
+          "NextNodeId": "about_hospital",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_hospital"],
+          "SetFlagsOnSelect": ["asked_hospital"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я помогу раненым. Что нужно?",
+          "NextNodeId": "offer_quest",
+          "RequiredFlags": ["empathy_high"],
+          "ForbiddenFlags": ["doc_accepted_medkit"],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "what_happened",
+      "NPCText": "Когда Башня выросла из-под земли, ударная волна накрыла наш лазарет. Половина палаток обрушилась, связь с городом пропала. А потом из чащи полезли пауки — хитиновые, размером с собаку. Мы держали оборону сутки, но силы кончились. Большинство санитаров погибло, я спрятал тяжелораненых в подвале и теперь сторожу вход.",
+      "Options": [
+        {
+          "OptionText": "Я принесу аптечку.",
+          "NextNodeId": "offer_quest",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Есть ли шанс спасти остальных?",
+          "NextNodeId": "about_survivors",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "about_survivors",
+      "NPCText": "Шанс есть, если достать медикаменты. Я использовал почти все запасы. Одна хорошая аптечка с антибиотиками и бинтами — и трое парней смогут продержаться до эвакуации. Вы ведь поможете?",
+      "Options": [
+        {
+          "OptionText": "Да.",
+          "NextNodeId": "offer_quest",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "about_hospital",
+      "NPCText": "Госпиталь был развёрнут как исследовательский пункт. Мы изучали воздействие аномальной энергии на живые ткани, искали способы противостоять порче. Ирония судьбы: теперь порча сама пришла за нами. Ключ от комнаты персонала откроет доступ к нашим записям и небольшому складу со снаряжением. Возможно, там найдётся то, что поможет вам в пути.",
+      "Options": [
+        {
+          "OptionText": "Я достану аптечку.",
+          "NextNodeId": "offer_quest",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Вернуться к вопросам.",
+          "NextNodeId": "greeting",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "offer_quest",
+      "NPCText": "Мне нужна всего одна аптечка. Ящик с медикаментами в одной из палаток. Принесите — и получите ключ, плюс мою благодарность.",
+      "Options": [
+        {
+          "OptionText": "Согласен.",
+          "NextNodeId": "accept_quest",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["doc_accepted_medkit"],
+          "SetFlagsOnSelect": ["doc_accepted_medkit"],
+          "QuestStart": "DocCollectHealth",
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Подумаю.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["doc_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "accept_quest",
+      "NPCText": "Спасибо. Я пока подготовлю раненых к перевязке.",
+      "Options": [
+        {
+          "OptionText": "Скоро вернусь.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["doc_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "hub",
+      "NPCText": "Вы вернулись. Принесли аптечку?",
+      "Options": [
+        {
+          "OptionText": "Вот аптечка.",
+          "NextNodeId": "turn_in",
+          "RequiredFlags": ["quest_ready_DocCollectHealth"],
+          "ForbiddenFlags": ["medkit_delivered"],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Что здесь произошло?",
+          "NextNodeId": "what_happened",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_what", "doc_accepted_medkit"],
+          "SetFlagsOnSelect": ["asked_what"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Расскажи о госпитале.",
+          "NextNodeId": "about_hospital",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_hospital"],
+          "SetFlagsOnSelect": ["asked_hospital"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я ещё ищу.",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "turn_in",
+      "NPCText": "Отлично! Этого хватит, чтобы стабилизировать самых тяжёлых. Вы спасли не одну жизнь. Держите ключ от аптеки за моей спиной — там есть кое-какие полезные вещи, возможно, даже оружие. Удачи вам.",
+      "Options": [
+        {
+          "OptionText": "Спасибо.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["medkit_delivered"],
+          "QuestComplete": "DocCollectHealth",
+          "bCanBeTerminal": true
+        }
+      ]
+    }
+  ]
+}

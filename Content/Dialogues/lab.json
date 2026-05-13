@@ -1,0 +1,459 @@
+{
+  "DialogueId": "lab",
+  "RootNodeId": "greeting",
+  "RepeatRootNodeId": "",
+  "FirstVisitFlag": "",
+  "bSetFlagsGlobal": true,
+  "Nodes": [
+    {
+      "NodeId": "greeting",
+      "NPCText": "Вы… вы живой человек! Я уж думал, кроме пауков тут никого не осталось. Я лаборант этой проклятой экспедиции. Мы вскрыли то, что нельзя было вскрывать. Теперь лес кишит тварями, а я даже не знаю, выбрался ли кто-то ещё живым…",
+      "Options": [
+        {
+          "OptionText": "Меня послал лесник. Он просил с тобой поговорить.",
+          "NextNodeId": "turn_in_quest",
+          "RequiredFlags": ["forester_accepted_talk"],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Скоро вернусь.",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["forester_accepted_talk"],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "greeting1",
+      "NPCText": "Вы… вы живой человек! Я уж думал, кроме пауков тут никого не осталось. Я лаборант этой проклятой экспедиции. Мы вскрыли то, что нельзя было вскрывать. Теперь лес кишит тварями, а я даже не знаю, выбрался ли кто-то ещё живым…",
+      "Options": [
+        {
+          "OptionText": "Расскажи, что здесь произошло.",
+          "NextNodeId": "what_happened",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_what"],
+          "SetFlagsOnSelect": ["asked_what"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Что за исследования вы вели?",
+          "NextNodeId": "research_details",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_research"],
+          "SetFlagsOnSelect": ["asked_research"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Ты знаешь что-нибудь о Башне Порчи?",
+          "NextNodeId": "about_spire_base",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["lore_deep"],
+          "SetFlagsOnSelect": ["asked_spire"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Ты знаешь что-нибудь о Башне Порчи?",
+          "NextNodeId": "about_spire_deep",
+          "RequiredFlags": ["lore_deep"],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["asked_spire"],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "turn_in_quest",
+      "NPCText": "Лесник жив… Слава Порядку. Он всегда был осторожнее нас. Вы пришли помочь? Тогда вот — это ключ-карта от технического хранилища. Мы хранили там образцы и кое-какое оборудование. Возможно, внутри найдётся что-то полезное для вас.",
+      "Options": [
+        {
+          "OptionText": "Спасибо. Расскажи теперь, что тут стряслось.",
+          "NextNodeId": "what_happened",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["talk_lab_done", "lab_intro_done", "asked_what"],
+          "QuestComplete": "ForesterTalkToLab",
+          "KeyReward": ["Key_AccessCard_Medium"],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "what_happened",
+      "NPCText": "Всё началось, когда главный археолог приказал вскрыть герметичный саркофаг, найденный в шахте под старой церковью. Внутри была Печать — древняя, как сам мир. Мы думали, это источник энергии нового типа, хотели приручить.",
+      "Options": [
+        {
+          "OptionText": "...",
+          "NextNodeId": "smth",
+          "RequiredFlags": ["guilt_echo"],
+          "ForbiddenFlags": ["blamed_lab"],
+          "SetFlagsOnSelect": ["blamed_lab"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Можно ли это остановить?",
+          "NextNodeId": "can_stop",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_stop"],
+          "SetFlagsOnSelect": ["asked_stop"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Расскажи про пауков подробнее.",
+          "NextNodeId": "about_spiders",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["asked_spiders"],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "smth",
+      "NPCText": "Но стоило нам снять один запорный контур, как… Печать треснула, и оттуда хлынула Тьма. За долю секунды лабораторию накрыло искажением. Половина персонала испарилась, остальную половину… переделало. Появились пауки-мутанты. А из разлома начала расти Башня — вверх, в небо, на сто этажей.",
+      "Options": [
+        {
+          "OptionText": "Значит, это ваша вина.",
+          "NextNodeId": "guilt_confront",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["blamed_lab"],
+          "bCanBeTerminal": false
+        }
+      ]  
+    },
+    {
+      "NodeId": "research_details",
+      "NPCText": "Наша группа искала артефакты «Древних» — цивилизации, что поклонялась духу Порядка. Мы нашли записи о том, что под землёй покоится «сердце мира», способное дать безграничную мощь. Никто не знал, что это ловушка для Демона Энтропии. Мы, учёные, стали могильщиками этого мира.",
+      "Options": [
+        {
+          "OptionText": "Ты сожалеешь?",
+          "NextNodeId": "regret",
+          "RequiredFlags": ["guilt_echo"],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Где сейчас остальные члены экспедиции?",
+          "NextNodeId": "others",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_others"],
+          "SetFlagsOnSelect": ["asked_others"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Расскажи о Печати.",
+          "NextNodeId": "about_seal",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["asked_seal"],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "about_spire_base",
+      "NPCText": "Башня Порчи — это… воплощение катастрофы. Она выросла из разлома и теперь кишит тварями. Каждый этаж искажён, и, говорят, на самом верху сидит Нечто, управляющее всем этим кошмаром. Мы успели зафиксировать, что Башня притягивает к себе авантюристов со всего света — будто зовёт.",
+      "Options": [
+        {
+          "OptionText": "Спрошу другое.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["lab_intro_done"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я пойду.",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["lab_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "about_spire_deep",
+      "NPCText": "Башня Порчи — это не просто строение. Это проекция Демона, его попытка перекроить реальность под себя. Наши приборы засекли, что внутри Башни время течёт иначе, а на каждом десятом уровне существуют зоны стабильности — словно осколки прежнего мира, удерживаемые какой-то силой.",
+      "Options": [
+        {
+          "OptionText": "Что за Аспекты?",
+          "NextNodeId": "about_aspects",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_aspects"],
+          "SetFlagsOnSelect": ["asked_aspects"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Спрошу другое.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["lab_intro_done"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я пойду.",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["lab_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "about_aspects",
+      "NPCText": "В древних текстах упоминается, что дух Порядка разделил себя на одиннадцать частей, чтобы запечатать Демона. Возможно, эти зоны стабильности поддерживают оставшиеся части — Хранители. Я не уверен, это лишь гипотеза.",
+      "Options": [
+        {
+          "OptionText": "Интересно.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["lab_intro_done"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я пойду.",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["lab_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "guilt_confront",
+      "NPCText": "Да, я знаю! Мы все виноваты. Я каждую ночь слышу крики тех, кто исчез в той вспышке. Если бы я мог что-то изменить… Но теперь поздно. Осталось только попытаться исправить — или умереть, пытаясь.",
+      "Options": [
+        {
+          "OptionText": "Спрошу другое.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["lab_intro_done"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я пойду.",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["lab_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "can_stop",
+      "NPCText": "Наши записи говорят, что Печать можно восстановить, если собрать достаточно «фрагментов Порядка». Но для этого нужно подняться на вершину Башни и вновь замкнуть контур. Один я бы не справился… Но вы, вы явно пришли сюда не за грибами. Может, у вас получится.",
+      "Options": [
+        {
+          "OptionText": "Спрошу другое.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["lab_intro_done"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я пойду.",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["lab_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "about_spiders",
+      "NPCText": "Они — порождения Порчи. Любые живые существа, попавшие под излучение Печати, мутируют в хитиновых монстров. Они следуют инстинкту: защищать Башню и убивать всё чужое. Я пробовал сканировать их — их нервная система полностью перестроена, они не чувствуют боли.",
+      "Options": [
+        {
+          "OptionText": "Спрошу другое.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["lab_intro_done"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я пойду.",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["lab_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "regret",
+      "NPCText": "Сожаление — непозволительная роскошь для того, кто открыл ящик Пандоры. Но да, я жалею. И эта жажда всё исправить — единственное, что не даёт мне пойти в лес и сдаться паукам.",
+      "Options": [
+        {
+          "OptionText": "Спрошу другое.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["lab_intro_done"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я пойду.",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["lab_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "others",
+      "NPCText": "Большинство погибло. Кое-кто, возможно, бежал вглубь леса. Я слышал, что группа сталкера отправилась к полевому госпиталю — там ещё теплится жизнь. Но сам я туда не сунусь: тварей слишком много.",
+      "Options": [
+        {
+          "OptionText": "Спрошу другое.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["lab_intro_done"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я пойду.",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["lab_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "about_seal",
+      "NPCText": "Печать — это сплав древней магии и технологии. Наши расшифровки показали, что она создана не людьми, а самими Аспектами Порядка. Она удерживала Демона миллионы лет, пока мы не вмешались. Теперь она разрушена, и её осколки, вероятно, разбросаны по этажам Башни.",
+      "Options": [
+        {
+          "OptionText": "Спрошу другое.",
+          "NextNodeId": "hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["lab_intro_done"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я пойду.",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["lab_intro_done"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "hub",
+      "NPCText": "Вы ещё здесь? Может, есть ещё вопросы?",
+      "Options": [
+        {
+          "OptionText": "Расскажи, что здесь произошло.",
+          "NextNodeId": "what_happened",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_what"],
+          "SetFlagsOnSelect": ["asked_what"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Что за исследования вы вели?",
+          "NextNodeId": "research_details",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_research"],
+          "SetFlagsOnSelect": ["asked_research"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Ты знаешь что-нибудь о Башне Порчи?",
+          "NextNodeId": "about_spire_base",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_spire", "lore_deep"],
+          "SetFlagsOnSelect": ["asked_spire"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Ты знаешь что-нибудь о Башне Порчи?",
+          "NextNodeId": "about_spire_deep",
+          "RequiredFlags": ["lore_deep"],
+          "ForbiddenFlags": ["asked_spire"],
+          "SetFlagsOnSelect": ["asked_spire"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Это ваша вина.",
+          "NextNodeId": "guilt_confront",
+          "RequiredFlags": ["guilt_echo"],
+          "ForbiddenFlags": ["blamed_lab"],
+          "SetFlagsOnSelect": ["blamed_lab"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Можно ли это остановить?",
+          "NextNodeId": "can_stop",
+          "RequiredFlags": ["asked_what"],
+          "ForbiddenFlags": ["asked_stop"],
+          "SetFlagsOnSelect": ["asked_stop"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Расскажи про пауков.",
+          "NextNodeId": "about_spiders",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_spiders"],
+          "SetFlagsOnSelect": ["asked_spiders"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Что случилось с остальными?",
+          "NextNodeId": "others",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_others"],
+          "SetFlagsOnSelect": ["asked_others"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Расскажи о Печати.",
+          "NextNodeId": "about_seal",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_seal"],
+          "SetFlagsOnSelect": ["asked_seal"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Что за Аспекты?",
+          "NextNodeId": "about_aspects",
+          "RequiredFlags": ["lore_deep", "asked_spire"],
+          "ForbiddenFlags": ["asked_aspects"],
+          "SetFlagsOnSelect": ["asked_aspects"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я пойду.",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    }
+  ]
+}

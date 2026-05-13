@@ -1,0 +1,319 @@
+{
+  "DialogueId": "consciousness",
+  "RootNodeId": "greeting",
+  "RepeatRootNodeId": "post_reaction_hub",
+  "FirstVisitFlag": "consciousness_intro_done",
+  "bSetFlagsGlobal": true,
+  "Nodes": [
+    {
+      "NodeId": "greeting",
+      "NPCText": "Снова здесь, Клинок. Ты входишь в тела так естественно, словно бывал в них всегда. Как тебе этот новый сосуд? Не трёт плечи? Не слышно криков его прошлого?",
+      "Options": [
+        {
+          "OptionText": "Я чувствую его последние мысли... Это сбивает с толку.",
+          "NextNodeId": "reaction_empathy_intro",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Это просто мясо. Оно выполнит задачу, и я его выброшу.",
+          "NextNodeId": "reaction_pragmatic_intro",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "reaction_empathy_intro",
+      "NPCText": "Да, эхо смертного. Он пришёл за удачей, а нашёл вечность в твоих руках. Что беспокоит тебя больше — его страх или его несбывшиеся мечты?",
+      "Options": [
+        {
+          "OptionText": "Его страх перед смертью. Он так сильно цеплялся за жизнь...",
+          "NextNodeId": "fear_response",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["empathy_high"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Его надежды. У него была семья, планы. Мы просто стёрли их.",
+          "NextNodeId": "guilt_response",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["guilt_echo"],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "fear_response",
+      "NPCText": "Страх — отличное топливо. Используй его, чтобы сделать рефлексы острее. Но не позволяй ему парализовать твою волю. Мы здесь не для того, чтобы бояться, а чтобы завершить начатое.",
+      "Options": [
+        {
+          "OptionText": "Я понял. Расскажи больше.",
+          "NextNodeId": "post_reaction_hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["consciousness_intro_done"],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "guilt_response",
+      "NPCText": "Мы не стираем их, мы даём их бессмысленным жизням высшую цель — спасение этого мира от энтропии. Если такая жертва — цена победы, я заплачу её тысячу раз. А ты?",
+      "Options": [
+        {
+          "OptionText": "Я принимаю это. Есть о чём ещё спросить.",
+          "NextNodeId": "post_reaction_hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["consciousness_intro_done"],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "reaction_pragmatic_intro",
+      "NPCText": "Твоя прямолинейность всегда была твоим лучшим качеством. Но помни: даже инструмент нужно смазывать, чтобы он не сломался в самый неподходящий момент. О каком «инструменте» ты мечтаешь на этот раз?",
+      "Options": [
+        {
+          "OptionText": "О таком, который не будет чувствовать боли, когда я поведу его на 100-й этаж.",
+          "NextNodeId": "painless_response",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["path_of_power"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "О таком, который позволит мне ощутить нашу истинную мощь, как на Великой Войне.",
+          "NextNodeId": "power_hungry_response",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["power_hungry"],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "painless_response",
+      "NPCText": "Боль — это всего лишь сигнал о повреждении. Игнорируй её, если нужно, но следи за состоянием сосуда. Если он развалится на полпути, Демон станет на шаг ближе.",
+      "Options": [
+        {
+          "OptionText": "Спрошу о другом.",
+          "NextNodeId": "post_reaction_hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["consciousness_intro_done"],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "power_hungry_response",
+      "NPCText": "Наша сила была расколота на одиннадцать частей. Пока ты не встретишь Хранителей на этажах-хабах, ты будешь лишь тенью того, кем мы были. Хочешь ускорить встречу?",
+      "Options": [
+        {
+          "OptionText": "Вернёмся к вопросам.",
+          "NextNodeId": "post_reaction_hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["consciousness_intro_done"],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "post_reaction_hub",
+      "NPCText": "Вижу, у тебя ещё есть вопросы. Спрашивай, Клинок. Время пока есть.",
+      "Options": [
+        {
+          "OptionText": "Почему мы должны вечно сражаться? Почему нельзя было просто уничтожить Демона?",
+          "NextNodeId": "about_past",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_past"],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Где остальные девять? Почему они не помогают нам прямо сейчас?",
+          "NextNodeId": "about_guardians",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["asked_guardians"],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я пойду.",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "about_past",
+      "NPCText": "Уничтожить воплощение энтропии — всё равно что пытаться убить саму Тьму. Мы смогли лишь запечатать его, превратив себя в оковы. Ты помнишь тот день, когда мы решили разделиться?",
+      "Options": [
+        {
+          "OptionText": "В моей памяти только холод и звон стали.",
+          "NextNodeId": "memory_cold",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["asked_past"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я помню твой голос. Ты убеждал нас, что это единственный путь.",
+          "NextNodeId": "memory_voice",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["asked_past"],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "memory_cold",
+      "NPCText": "Ты всегда был Клинком. Твоя задача — разить, моя — осознавать последствия. Я стал ядром Печати, чтобы сдерживать Демона изнутри силой всех аспектов. Но археологи… эти любопытные муравьи вскрыли нас, превратив нашу тюрьму в Башню Порчи.",
+      "Options": [
+        {
+          "OptionText": "Значит, это люди виноваты в катастрофе?",
+          "NextNodeId": "blame_humans",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["lore_deep"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Что нам теперь делать?",
+          "NextNodeId": "next_steps",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "memory_voice",
+      "NPCText": "Потому что так и было. Демон поглотил бы мир ещё в ту эру. Я принёс нас в жертву, чтобы дать этому миру отсрочку. Теперь Башня — шрам на теле мира. Мы должны собрать осколки Порядка и снова захлопнуть ловушку.",
+      "Options": [
+        {
+          "OptionText": "Если мы победим, что станет с нами? Мы снова станем единым целым?",
+          "NextNodeId": "unity_question",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["hope_unity"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я исполню это.",
+          "NextNodeId": "post_reaction_hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "blame_humans",
+      "NPCText": "Вина — понятие для смертных. Для нас это системный сбой. Теперь нам нужно исправить ошибку — собрать всё, что осталось от Порядка.",
+      "Options": [
+        {
+          "OptionText": "Вернуться к вопросам.",
+          "NextNodeId": "post_reaction_hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "next_steps",
+      "NPCText": "Продолжай восхождение. На каждом десятом этаже ты встретишь Хранителей. Они дадут тебе силы, необходимые для финальной битвы.",
+      "Options": [
+        {
+          "OptionText": "Понял.",
+          "NextNodeId": "post_reaction_hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "unity_question",
+      "NPCText": "Единство — это покой. Но покой невозможен, пока существует хаос. Сначала доберись до 100-го этажа. Там, в сердце Порчи, мы решим нашу судьбу.",
+      "Options": [
+        {
+          "OptionText": "Я доберусь.",
+          "NextNodeId": "post_reaction_hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "about_guardians",
+      "NPCText": "Они разбросаны по Башне. Порча вышвырнула их на разные этажи, превратив в узников собственного долга. Теперь они — торговцы и наставники в безопасных зонах на каждом десятом уровне.",
+      "Options": [
+        {
+          "OptionText": "Они нас узнают? Или Порча изменила их?",
+          "NextNodeId": "guardians_recognize",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["asked_guardians"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Почему мы должны платить сами себе за помощь?",
+          "NextNodeId": "pay_question",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["asked_guardians"],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "guardians_recognize",
+      "NPCText": "Узнают Клинок. Но они будут требовать плату — ту самую валюту, которую твоя оболочка собирает с трупов приспешников демона. В искажённом мире даже духам нужен ресурс для поддержания связи с реальностью.",
+      "Options": [
+        {
+          "OptionText": "Ясно.",
+          "NextNodeId": "post_reaction_hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    },
+    {
+      "NodeId": "pay_question",
+      "NPCText": "Каждое улучшение, которое они тебе дадут — это часть их собственной сущности, переданная тебе через связь с оболочкой. Это жертва ради общей цели.",
+      "Options": [
+        {
+          "OptionText": "Понял. Вернёмся к вопросам.",
+          "NextNodeId": "post_reaction_hub",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        }
+      ]
+    }
+  ]
+}

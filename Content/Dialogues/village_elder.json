@@ -1,0 +1,354 @@
+{
+  "DialogueId": "village_elder",
+  "RootNodeId": "greeting",
+  "bSetFlagsGlobal": false,
+  "Nodes": [
+    {
+      "NodeId": "greeting",
+      "NPCText": "Приветствую, путник!",
+      "Options": [
+        {
+          "OptionText": "Расскажи о деревне",
+          "NextNodeId": "about_village",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["asked_about_village"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Мне нужна помощь",
+          "NextNodeId": "help",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["asked_for_help"],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я выполнил задание с пауками",
+          "NextNodeId": "spider_turn_in",
+          "RequiredFlags": ["quest_ready_KillSpiders"],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["spider_quest_done"],
+          "QuestComplete": "KillSpiders",
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я разобрался с пауками-вожаками",
+          "NextNodeId": "more_spiders_turn_in",
+          "RequiredFlags": ["quest_ready_KillMoreSpiders"],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["more_spiders_quest_done"],
+          "QuestComplete": "KillMoreSpiders",
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я принёс кубы",
+          "NextNodeId": "collect_turn_in",
+          "RequiredFlags": ["quest_ready_CollectCubes"],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["collect_quest_done"],
+          "QuestComplete": "CollectCubes",
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Я поговорил с охотником",
+          "NextNodeId": "hunter_turn_in",
+          "RequiredFlags": ["quest_ready_TalkToHunter"],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["hunter_quest_done"],
+          "QuestComplete": "TalkToHunter",
+          "bCanBeTerminal": false
+        },
+        {
+        "OptionText": "Я принёс дроп с пауков",
+        "NextNodeId": "spiderdrop_turn_in",
+        "RequiredFlags": ["quest_ready_SpiderDrop"],
+        "ForbiddenFlags": [],
+        "SetFlagsOnSelect": ["spiderdrop_quest_done"],
+        "QuestComplete": "SpiderDrop",
+        "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "До свидания",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "about_village",
+      "NPCText": "Наша деревня стоит здесь уже много лет...",
+      "Options": [
+        {
+          "OptionText": "Спасибо",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["talked_about_village"],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "help",
+      "NPCText": "Что тебе нужно?",
+      "Options": [
+        {
+          "OptionText": "Мне нужен меч",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["gave_sword"],
+          "SetFlagsOnSelect": ["gave_sword"],
+          "bCanBeTerminal": true
+        },
+        {
+          "OptionText": "Нет ли работы по силам?",
+          "NextNodeId": "spider_quest_offer",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["accepted_spider_quest"],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Нет ли ещё какой работы?",
+          "NextNodeId": "more_spiders_offer",
+          "RequiredFlags": ["accepted_spider_quest"],
+          "ForbiddenFlags": ["accepted_more_spiders"],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Могу ли я чем-то помочь?",
+          "NextNodeId": "collect_offer",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["accepted_collect_cubes"],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Мне нужно поговорить с охотником",
+          "NextNodeId": "talk_to_hunter_offer",
+          "RequiredFlags": [],
+          "ForbiddenFlags": ["accepted_talk_to_hunter"],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Ничего, я пойду",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "spider_quest_offer",
+      "NPCText": "Да, в лесу расплодились пауки. Убей 2 штуки, и я заплачу тебе.",
+      "Options": [
+        {
+          "OptionText": "Согласиться",
+          "NextNodeId": "spider_quest_accepted",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["accepted_spider_quest"],
+          "QuestStart": "KillSpiders",
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Отказаться",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "spider_quest_accepted",
+      "NPCText": "Вот и славно. Возвращайся, когда закончишь.",
+      "Options": [
+        {
+          "OptionText": "Хорошо",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "more_spiders_offer",
+      "NPCText": "Да, в лесу есть ещё пауки-вожаки. Убей 3 штуки, и получишь награду.",
+      "Options": [
+        {
+          "OptionText": "Согласиться",
+          "NextNodeId": "more_spiders_accepted",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["accepted_more_spiders"],
+          "QuestStart": "KillMoreSpiders",
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Отказаться",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "more_spiders_accepted",
+      "NPCText": "Спасибо, удачи!",
+      "Options": [
+        {
+          "OptionText": "До встречи",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "collect_offer",
+      "NPCText": "Собери 3 куска пауков в округе, я за них заплачу.",
+      "Options": [
+        {
+          "OptionText": "Согласиться",
+          "NextNodeId": "collect_accepted",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["accepted_collect_cubes"],
+          "QuestStart": "SpiderDrop",
+          "bCanBeTerminal": false
+        },
+        {
+          "OptionText": "Отказаться",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "collect_accepted",
+      "NPCText": "Отлично, собирай и приноси.",
+      "Options": [
+        {
+          "OptionText": "Хорошо",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "talk_to_hunter_offer",
+      "NPCText": "Охотник сейчас в лесу, найди его и поговори.",
+      "Options": [
+        {
+          "OptionText": "Согласиться",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": ["accepted_talk_to_hunter"],
+          "QuestStart": "TalkToHunter",
+          "bCanBeTerminal": true
+        },
+        {
+          "OptionText": "Отказаться",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "spider_turn_in",
+      "NPCText": "Спасибо, вот твоя награда!",
+      "Options": [
+        {
+          "OptionText": "До встречи",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "more_spiders_turn_in",
+      "NPCText": "Отлично, держи награду.",
+      "Options": [
+        {
+          "OptionText": "Спасибо",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "collect_turn_in",
+      "NPCText": "Спасибо! Вот твоя награда.",
+      "Options": [
+        {
+          "OptionText": "До встречи",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "hunter_turn_in",
+      "NPCText": "Отлично, спасибо! Вот твоя награда.",
+      "Options": [
+        {
+          "OptionText": "Пожалуйста",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    },
+    {
+      "NodeId": "spiderdrop_turn_in",
+      "NPCText": "Спасибо! Держи награду за паучьи трофеи.",
+      "Options": [
+        {
+          "OptionText": "До встречи",
+          "NextNodeId": "",
+          "RequiredFlags": [],
+          "ForbiddenFlags": [],
+          "SetFlagsOnSelect": [],
+          "bCanBeTerminal": true
+        }
+      ]
+    }
+  ]
+}
