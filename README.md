@@ -7,9 +7,8 @@
 ## Установка и запуск
 
 ### Инструкции:
-1. Скачайте архив с игрой из [репозитория](https://github.com/K4rthus/Bones_Build_New).
+1. Скачайте архив из [релиза](https://github.com/K4rthus/Bones_New/releases/tag/v1.0.0).
 2. Распакуйте файлы.
-3. Запустите `Bones.exe`.
 
 ### Требования:
 - **ОС**: Windows 10 или новее
